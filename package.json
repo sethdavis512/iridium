@@ -65,6 +65,7 @@
         "@mastra/pg": "^1.29.0",
         "@prisma/adapter-pg": "^7.10.0",
         "@prisma/client": "^7.10.0",
+        "@prisma/studio-core": "0.38.0",
         "@react-email/components": "^1.0.12",
         "@react-email/render": "^2.1.0",
         "@react-router/node": "8.4.0",

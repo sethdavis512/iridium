@@ -375,23 +375,24 @@ Google Cloud Run, …).
 
 ## Routes
 
-| Route              | Description                                    |
-| ------------------ | ---------------------------------------------- |
-| `/`                | Home — overview of what Iridium includes       |
-| `/login`           | Sign in or create an account                   |
-| `/forgot-password` | Request a password reset email                 |
-| `/reset-password`  | Choose a new password from an emailed link     |
-| `/dashboard`       | Stats, quick actions, and recent activity      |
-| `/chat`            | AI chat with searchable thread sidebar         |
-| `/notes`           | Notes CRUD with search and pagination          |
-| `/settings`        | Profile, password change, account deletion     |
-| `/admin`           | User roles, ban/unban, impersonation           |
-| `/api/chat`        | Chat API endpoint (model picker, regeneration) |
-| `/api/auth/*`      | Auth API endpoints                             |
-| `/api/theme`       | Theme cookie endpoint                          |
-| `/healthcheck`     | Health status                                  |
-| `/robots.txt`      | Robots policy                                  |
-| `/sitemap.xml`     | Sitemap of public routes                       |
+| Route              | Description                                                        |
+| ------------------ | ------------------------------------------------------------------ |
+| `/`                | Home — overview of what Iridium includes                           |
+| `/login`           | Sign in or create an account                                       |
+| `/forgot-password` | Request a password reset email                                     |
+| `/reset-password`  | Choose a new password from an emailed link                         |
+| `/dashboard`       | Stats, quick actions, and recent activity                          |
+| `/chat`            | AI chat with searchable thread sidebar                             |
+| `/notes`           | Notes CRUD with search and pagination                              |
+| `/settings`        | Profile, password change, account deletion                         |
+| `/admin`           | User roles, ban/unban, impersonation                               |
+| `/admin/studio`    | Embedded Prisma Studio (needs `STUDIO_DATABASE_URL` in production) |
+| `/api/chat`        | Chat API endpoint (model picker, regeneration)                     |
+| `/api/auth/*`      | Auth API endpoints                                                 |
+| `/api/theme`       | Theme cookie endpoint                                              |
+| `/healthcheck`     | Health status                                                      |
+| `/robots.txt`      | Robots policy                                                      |
+| `/sitemap.xml`     | Sitemap of public routes                                           |
 
 ## Optional Agent Tooling
 

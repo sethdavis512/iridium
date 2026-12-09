@@ -101,3 +101,23 @@ export async function requireEditor(request: Request) {
 export async function requireAdmin(request: Request) {
     return requireRole(request, [Role.ADMIN]);
 }
+
+/**
+ * requireAdmin for the highest-risk endpoints (the embedded Prisma Studio):
+ * reads the session and role from the database instead of the cookie cache,
+ * so a demoted or banned admin loses access on the next request, not when
+ * the cache expires.
+ */
+export async function requireFreshAdmin(request: Request) {
+    const session = await auth.api.getSession({
+        headers: request.headers,
+        query: { disableCookieCache: true },
+    });
+
+    if (!session) throw new Response('Unauthorized', { status: 401 });
+
+    const role = (session.user as { role?: Role | null }).role;
+    if (role !== Role.ADMIN) throw new Response('Forbidden', { status: 403 });
+
+    return session.user;
+}

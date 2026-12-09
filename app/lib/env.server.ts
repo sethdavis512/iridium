@@ -84,6 +84,16 @@ const envSchema = z.object({
     MASTRA_DATABASE_URL: z.url({
         message: 'MASTRA_DATABASE_URL must be a valid URL',
     }),
+    /**
+     * Optional: the database the embedded Prisma Studio at /admin/studio
+     * connects to. Studio runs arbitrary SQL for admins, so in production
+     * it stays off until this is set, ideally to a dedicated role that
+     * cannot read the auth tables. Outside production it falls back to
+     * DATABASE_URL (see studio.server.ts).
+     */
+    STUDIO_DATABASE_URL: z
+        .url({ message: 'STUDIO_DATABASE_URL must be a valid URL' })
+        .optional(),
     NODE_ENV: z
         .enum(['development', 'production', 'test'])
         .default('development'),

@@ -118,6 +118,7 @@ export default defineRailway((ctx) => {
             STRIPE_SECRET_KEY: preserve(),
             STRIPE_WEBHOOK_SECRET: preserve(),
             STRIPE_PRICE_ID: preserve(),
+            STUDIO_DATABASE_URL: preserve(),
         },
     });
 

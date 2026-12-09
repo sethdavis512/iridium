@@ -2,6 +2,7 @@ import { createUIMessageStreamResponse, type UIMessage } from 'ai';
 import z from 'zod';
 
 import { rateLimit } from '~/lib/rate-limit.server';
+import { readBodyWithLimit } from '~/lib/request-body.server';
 import { threadChat } from '~/lib/thread-chat.server';
 import { getUserFromSession } from '~/models/session.server';
 import type { Route } from './+types/api-chat';
@@ -30,36 +31,6 @@ const chatRequestSchema = z.object({
     trigger: z.string().max(50).optional(),
     messageId: z.string().max(128).optional(),
 });
-
-/**
- * Read the body as text, giving up (null) once it passes `maxBytes`. The
- * Content-Length check only catches honest clients; this also bounds a body
- * sent without the header or with an understated one.
- */
-async function readBodyWithLimit(
-    request: Request,
-    maxBytes: number,
-): Promise<string | null> {
-    if (!request.body) return '';
-
-    const reader = request.body.getReader();
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-
-    for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        size += value.byteLength;
-        if (size > maxBytes) {
-            await reader.cancel();
-            return null;
-        }
-        chunks.push(value);
-    }
-
-    return new TextDecoder().decode(Buffer.concat(chunks));
-}
 
 export async function action({ request }: Route.ActionArgs) {
     if (request.method !== 'POST') {

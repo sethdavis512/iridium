@@ -13,6 +13,8 @@ export const POOL_MAX = {
     mastra: 5,
     /** /healthcheck probe on MASTRA_DATABASE_URL. */
     healthcheck: 1,
+    /** Embedded Prisma Studio (/api/studio), on the app DB by default. */
+    studio: 3,
 } as const;
 
 /** Wait for a pooled connection (or a new one) before failing the query. */

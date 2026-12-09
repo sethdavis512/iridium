@@ -6,6 +6,21 @@ export default defineConfig({
     plugins: [tailwindcss(), reactRouter()],
     // Resolve the tsconfig `paths` aliases (`~/*`, `cva.config`) natively.
     resolve: { tsconfigPaths: true },
+    // Browser bundle only: turns off the embedded Prisma Studio's launch
+    // ping to checkpoint.prisma.io, which the CSP's connect-src would block
+    // with a console error. Studio reads CHECKPOINT_DISABLE from
+    // `globalThis.process?.env`, which Vite otherwise replaces with `{}` in
+    // client builds. The dev server's pre-bundled copy reads the global set
+    // in StudioPanel instead.
+    environments: {
+        client: {
+            define: {
+                'globalThis.process.env': JSON.stringify({
+                    CHECKPOINT_DISABLE: '1',
+                }),
+            },
+        },
+    },
     optimizeDeps: {
         // Pre-bundle everything the client graph reaches so the dev server
         // never discovers a dependency mid-session. Late discovery
@@ -41,6 +56,10 @@ export default defineConfig({
             '@base-ui/react/separator',
             '@base-ui/react/toast',
             '@base-ui/react/use-render',
+            // Embedded Prisma Studio (lazy chunk on /admin/studio).
+            '@prisma/studio-core/ui',
+            '@prisma/studio-core/data/bff',
+            '@prisma/studio-core/data/postgres-core',
             // Server-only packages. The browser never loads these, but the
             // dev server still registers them with the client optimizer
             // after the first authenticated SSR (seen with DEBUG=vite:deps),

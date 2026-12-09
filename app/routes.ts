@@ -16,6 +16,7 @@ export default [
     route('/logout', 'routes/logout.tsx'),
     route('/stop-impersonating', 'routes/stop-impersonating.tsx'),
     layout('routes/layouts/app.tsx', [
+        route('/admin/studio', 'routes/admin-studio.tsx'),
         route('/dashboard', 'routes/dashboard.tsx'),
         route('/notes', 'routes/notes.tsx'),
         route('/settings', 'routes/settings.tsx'),
@@ -29,6 +30,7 @@ export default [
     route('/robots.txt', 'routes/robots.ts'),
     route('/sitemap.xml', 'routes/sitemap.ts'),
     ...prefix('/api', [
+        route('/studio', 'routes/api-studio.ts'),
         route('/auth/*', 'routes/api-auth.ts'),
         route('/chat', 'routes/api-chat.ts'),
         route('/theme', 'routes/api-theme.ts'),

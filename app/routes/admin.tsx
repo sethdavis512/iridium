@@ -3,16 +3,18 @@ import {
     data,
     Form,
     isRouteErrorResponse,
+    Link,
     useFetcher,
     useRouteError,
 } from 'react-router';
-import { ShieldIcon } from 'lucide-react';
+import { DatabaseIcon, ShieldIcon } from 'lucide-react';
 import { z } from 'zod';
 import { APIError } from 'better-auth';
 import { auth } from '~/lib/auth.server';
 import { APP_NAME } from '~/config';
 import { pageMeta, parsePage } from '~/lib/pagination';
 import { rateLimit } from '~/lib/rate-limit.server';
+import { isStudioEnabled } from '~/lib/studio.server';
 import { redirectWithToast } from '~/lib/toast.server';
 import { authMiddleware } from '~/middleware/auth';
 import { requireAdmin } from '~/models/session.server';
@@ -110,6 +112,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
     return {
         adminId: admin.id,
+        isStudioEnabled,
         users,
         query,
         role: role ?? '',
@@ -256,6 +259,7 @@ export default function AdminRoute({
 }: Route.ComponentProps) {
     const {
         adminId,
+        isStudioEnabled,
         users,
         query,
         role,
@@ -282,7 +286,20 @@ export default function AdminRoute({
             <title>{`Admin | ${APP_NAME}`}</title>
             <meta name="description" content="Manage users and roles." />
             <Container className="flex flex-col gap-4 p-4">
-                <PageHeader title="Admin" />
+                <PageHeader
+                    title="Admin"
+                    action={
+                        isStudioEnabled ? (
+                            <Button
+                                variant="outline"
+                                render={<Link to="/admin/studio" />}
+                            >
+                                <DatabaseIcon aria-hidden="true" />
+                                Database
+                            </Button>
+                        ) : null
+                    }
+                />
                 <FormAlert message={formError} />
 
                 <SearchForm
